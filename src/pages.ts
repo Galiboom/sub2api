@@ -54,7 +54,8 @@ const MATRIX = dotMatrix();
 export function loginPage(error: string | null): string {
   return page(
     SITE_NAME,
-    `<h1>${SITE_NAME}</h1>
+    `<img class="logo" src="${FAVICON_HREF}" alt="" width="72" height="72">
+      <h1>${SITE_NAME}</h1>
       ${error === null ? "" : `<p class="alert" role="alert">${escapeHtml(error)}</p>`}
       <form method="post" action="/login">
         <input type="text" name="username" value="admin" autocomplete="username" hidden>
@@ -87,8 +88,8 @@ function page(title: string, content: string): string {
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #ffffff; --text: #1c1917; --muted: #57534e; --dots: #1c1917; --field: #f5f5f4; --line: #d6d3d1; --focus: #1c1917;
-    --button: #1c1917; --button-text: #fafaf9; --error: #b91c1c; --error-bg: #fef2f2;
+    --bg: #fffaf0; --text: #3f2d16; --muted: #8a7355; --dots: #d97706; --field: #fffdf7; --line: #ecd9ae; --focus: #ea580c;
+    --button: #c2410c; --button-text: #fff7ed; --error: #b91c1c; --error-bg: #fef2f2;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -107,7 +108,8 @@ function page(title: string, content: string): string {
     -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
   main { display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
   .panel { width: min(360px, 100%); }
-  h1 { margin: 0 0 28px; font-size: 32px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+  .logo { display: block; margin-bottom: 18px; border-radius: 18px; box-shadow: 0 8px 20px #92400e2e; }
+  h1 { margin: 0 0 28px; font-size: 32px; font-weight: 700; letter-spacing: .04em; line-height: 1.15; }
   label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
   input[type="password"] {
     display: block; width: 100%; height: 44px; margin-bottom: 24px; padding: 0 14px; font: inherit; color: inherit;
@@ -116,8 +118,10 @@ function page(title: string, content: string): string {
   input[type="password"]::placeholder { color: var(--muted); opacity: .8; }
   input[type="password"]:focus { outline: none; border-color: var(--focus); }
   button {
-    display: block; width: 100%; height: 44px; font: inherit; font-weight: 600; color: var(--button-text); background: var(--button);
-    border: 0; border-radius: 10px; cursor: pointer; transition: opacity .15s;
+    display: block; width: 100%; height: 44px; font: inherit; font-weight: 600; color: var(--button-text);
+    background: linear-gradient(135deg, #ea580c, var(--button));
+    border: 0; border-radius: 12px; cursor: pointer; transition: opacity .15s, transform .12s;
+    box-shadow: 0 6px 14px #c2410c33;
   }
   button:hover { opacity: .9; }
   button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }

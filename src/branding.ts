@@ -13,3 +13,49 @@ const ICON_SVG =
   `</svg>`;
 
 export const FAVICON_HREF = `data:image/svg+xml,${encodeURIComponent(ICON_SVG)}`;
+
+// Warm curry theme layered over the dashboard's own CSS variables.
+export const THEME_CSS = `
+:root {
+  --primary-color: #c2410c;
+  --primary-hover: #ea580c;
+  --primary-active: #9a3412;
+  --info-color: #c2410c;
+  --radius-md: 12px;
+}
+:root:not([data-theme="dark"]) {
+  --bg-primary: #fffaf0;
+  --bg-secondary: #fdf3e0;
+  --bg-tertiary: #f7e8cc;
+  --bg-hover: #f3ddba;
+  --bg-quinary: #fef6e7;
+  --sidebar-bg: #fbeed3;
+  --floating-surface: #fffdf7;
+  --text-primary: #3f2d16;
+  --text-secondary: #6b543a;
+  --text-tertiary: #8a7355;
+  --border-color: #ecd9ae;
+  --border-primary: #dec491;
+  --border-hover: #cdb078;
+  --shadow: 0 1px 3px 0 #92400e14;
+  --shadow-lg: 0 12px 24px -6px #92400e26;
+}
+:root[data-theme="dark"] {
+  --primary-color: #f59e0b;
+  --primary-hover: #fbbf24;
+  --primary-active: #d97706;
+  --primary-contrast: #2a1a05;
+  --info-color: #f59e0b;
+}
+body { -webkit-font-smoothing: antialiased; }
+::selection { background: #fed7aa; color: #7c2d12; }
+.sidebar-brand-title { font-weight: 700; letter-spacing: .04em; font-size: 15px; }
+img.sidebar-brand-logo { border-radius: 9px; box-shadow: 0 2px 6px #92400e33; }
+button { transition: background-color .18s ease, color .18s ease, transform .12s ease; }
+button:active { transform: scale(.98); }
+input, select, textarea { border-radius: 10px; }
+* { scrollbar-width: thin; scrollbar-color: #e5c07b transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #e5c07b; border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+`;

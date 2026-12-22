@@ -1,4 +1,4 @@
-import { FAVICON_HREF, SITE_NAME } from "./branding.ts";
+import { FAVICON_HREF, SITE_NAME, THEME_CSS } from "./branding.ts";
 
 // The sign-in gate is the only login. Once signed in, the dashboard sends this placeholder as its
 // management key and the gateway swaps in the real one server-side, so the key never reaches the
@@ -35,6 +35,12 @@ const SCRIPT = `(() => {
       document.querySelectorAll(".sidebar-brand-title").forEach((el) => { if (el.textContent !== ${JSON.stringify(SITE_NAME)}) el.textContent = ${JSON.stringify(SITE_NAME)}; });
       document.querySelectorAll("img.sidebar-brand-logo").forEach((el) => { if (el.src !== ${JSON.stringify(FAVICON_HREF)}) el.src = ${JSON.stringify(FAVICON_HREF)}; });
     };
+    if (!document.getElementById("curry-theme")) {
+      const style = document.createElement("style");
+      style.id = "curry-theme";
+      style.textContent = ${JSON.stringify(THEME_CSS)};
+      document.head.appendChild(style);
+    }
     brand();
     new MutationObserver(brand).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
     const host = location.host;
