@@ -1,6 +1,8 @@
 // The sign-in and message pages, shared by both installs. They name no product and link nowhere,
 // so a visitor learns nothing about what runs behind them. They load nothing from elsewhere and
 // run no script, so the strict page CSP (default-src 'none') holds.
+import { FAVICON_HREF, SITE_NAME } from "./branding.ts";
+
 export function escapeHtml(text: string): string {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 }
@@ -51,8 +53,8 @@ const MATRIX = dotMatrix();
 
 export function loginPage(error: string | null): string {
   return page(
-    "Sign in",
-    `<h1>Sign in</h1>
+    SITE_NAME,
+    `<h1>${SITE_NAME}</h1>
       ${error === null ? "" : `<p class="alert" role="alert">${escapeHtml(error)}</p>`}
       <form method="post" action="/login">
         <input type="text" name="username" value="admin" autocomplete="username" hidden>
@@ -80,6 +82,7 @@ function page(title: string, content: string): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="${FAVICON_HREF}">
 <title>${escapeHtml(title)}</title>
 <style>
   :root {

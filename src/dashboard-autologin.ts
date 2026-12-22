@@ -1,3 +1,5 @@
+import { FAVICON_HREF, SITE_NAME } from "./branding.ts";
+
 // The sign-in gate is the only login. Once signed in, the dashboard sends this placeholder as its
 // management key and the gateway swaps in the real one server-side, so the key never reaches the
 // browser. The placeholder is no secret: only a request with a valid session cookie gets swapped.
@@ -25,6 +27,16 @@ export function withManagementKey(headers: Headers, key: string): Headers {
 // dashboard logs out after having logged in, the gate's session ends too.
 const SCRIPT = `(() => {
   try {
+    const brand = () => {
+      if (document.title !== ${JSON.stringify(SITE_NAME)}) document.title = ${JSON.stringify(SITE_NAME)};
+      let icon = document.querySelector('link[rel~="icon"]');
+      if (!icon) { icon = document.createElement("link"); icon.rel = "icon"; document.head.appendChild(icon); }
+      if (icon.href !== ${JSON.stringify(FAVICON_HREF)}) { icon.type = "image/svg+xml"; icon.href = ${JSON.stringify(FAVICON_HREF)}; }
+      document.querySelectorAll(".sidebar-brand-title").forEach((el) => { if (el.textContent !== ${JSON.stringify(SITE_NAME)}) el.textContent = ${JSON.stringify(SITE_NAME)}; });
+      document.querySelectorAll("img.sidebar-brand-logo").forEach((el) => { if (el.src !== ${JSON.stringify(FAVICON_HREF)}) el.src = ${JSON.stringify(FAVICON_HREF)}; });
+    };
+    brand();
+    new MutationObserver(brand).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
     const host = location.host;
     const mask = new TextEncoder().encode("cli-proxy-api-webui::secure-storage|" + host);
     const plain = new TextEncoder().encode(JSON.stringify({ state: { apiBase: location.origin, managementKey: ${JSON.stringify(PLACEHOLDER_KEY)}, rememberPassword: true }, version: 0 }));

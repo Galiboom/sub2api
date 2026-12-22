@@ -96,7 +96,7 @@ function html(body: string, status = 200, headers: Record<string, string> = {}):
     headers: {
       "content-type": "text/html; charset=utf-8",
       "cache-control": "no-store",
-      "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",
+      "content-security-policy": "default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",
       "x-frame-options": "DENY",
       "referrer-policy": "same-origin",
       ...headers,
