@@ -83,7 +83,9 @@ export function withAutoLogin(html: string, extra = ""): string {
   const match = /<head(\s[^>]*)?>/i.exec(html);
   if (match === null) return html;
   const end = match.index + match[0].length;
-  const tags = extra === "" ? TAG : `${TAG}<script>${extra}</script>`;
+  // Charset first: a long script before the page's own charset meta pushes it past the
+  // browser's encoding sniffing window and Chinese text turns into mojibake.
+  const tags = extra === "" ? `<meta charset="utf-8">${TAG}` : `<meta charset="utf-8">${TAG}<script>${extra}</script>`;
   return `${html.slice(0, end)}${tags}${html.slice(end)}`;
 }
 
