@@ -84,6 +84,8 @@ function page(title: string, content: string): string {
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="${FAVICON_HREF}">
+<link rel="shortcut icon" type="image/svg+xml" href="${FAVICON_HREF}">
+<link rel="apple-touch-icon" href="${FAVICON_HREF}">
 <title>${escapeHtml(title)}</title>
 <style>
   :root {
@@ -108,22 +110,23 @@ function page(title: string, content: string): string {
     -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
   main { display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
   .panel { width: min(360px, 100%); }
-  .logo { display: block; margin-bottom: 18px; border-radius: 18px; box-shadow: 0 8px 20px #92400e2e; }
-  h1 { margin: 0 0 28px; font-size: 32px; font-weight: 700; letter-spacing: .04em; line-height: 1.15; }
+  .logo { display: block; margin-bottom: 18px; image-rendering: pixelated; border: 3px solid #92400e; box-shadow: 5px 5px 0 #92400e55; }
+  h1 { margin: 0 0 28px; font-size: 32px; font-weight: 700; letter-spacing: .08em; line-height: 1.15; font-family: "Courier New", ui-monospace, monospace; }
   label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
   input[type="password"] {
     display: block; width: 100%; height: 44px; margin-bottom: 24px; padding: 0 14px; font: inherit; color: inherit;
-    background: var(--field); border: 1px solid var(--line); border-radius: 10px; transition: border-color .15s;
+    background: var(--field); border: 2px solid var(--line); border-radius: 0; box-shadow: 3px 3px 0 #92400e26; transition: border-color .15s;
   }
   input[type="password"]::placeholder { color: var(--muted); opacity: .8; }
   input[type="password"]:focus { outline: none; border-color: var(--focus); }
   button {
     display: block; width: 100%; height: 44px; font: inherit; font-weight: 600; color: var(--button-text);
     background: linear-gradient(135deg, #ea580c, var(--button));
-    border: 0; border-radius: 12px; cursor: pointer; transition: opacity .15s, transform .12s;
-    box-shadow: 0 6px 14px #c2410c33;
+    border: 2px solid #7c2d12; border-radius: 0; cursor: pointer; transition: opacity .15s, transform .08s, box-shadow .08s;
+    box-shadow: 4px 4px 0 #7c2d1266; font-family: "Courier New", ui-monospace, monospace; letter-spacing: .08em;
   }
-  button:hover { opacity: .9; }
+  button:hover { opacity: .95; transform: translate(-1px,-1px); box-shadow: 5px 5px 0 #7c2d1266; }
+  button:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 #7c2d1266; }
   button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
   .alert, .note { margin: -12px 0 24px; padding: 10px 14px; border-radius: 10px; }
   .alert { color: var(--error); background: var(--error-bg); }

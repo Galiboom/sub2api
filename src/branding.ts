@@ -1,44 +1,43 @@
-// Site branding: 咖喱拌饭, with a curry-rice bowl icon.
+// Site branding: 咖喱拌饭, pixel-art curry-rice bowl icon and pixel theme.
 export const SITE_NAME = "咖喱拌饭";
 
-const ICON_SVG =
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">` +
-  `<rect width="64" height="64" rx="14" fill="#fff1d6"/>` +
-  `<path d="M24 8c-2 3 2 4 0 7M34 8c-2 3 2 4 0 7M44 8c-2 3 2 4 0 7" fill="none" stroke="#e8a33d" stroke-width="2.5" stroke-linecap="round"/>` +
-  `<ellipse cx="25" cy="31" rx="14" ry="9" fill="#ffffff" stroke="#ecd9ae" stroke-width="1.5"/>` +
-  `<path d="M32 23c8-2 17 3 18 10 1 6-5 9-12 9-8 0-13-4-12-10 0-5 2-8 6-9z" fill="#e8890c"/>` +
-  `<circle cx="40" cy="30" r="2.4" fill="#c2410c"/><circle cx="47" cy="35" r="2" fill="#f59e0b"/><circle cx="36" cy="37" r="1.8" fill="#65a30d"/>` +
-  `<path d="M7 39h50c-1 10-10 17-25 17S8 49 7 39z" fill="#92400e"/>` +
-  `<rect x="7" y="36" width="50" height="4" rx="2" fill="#b45309"/>` +
+export const ICON_SVG =
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">` +
+  `<rect width="64" height="64" fill="#fff1d6"/>` +
+  `<rect x="16" y="4" width="4" height="4" fill="#e8a33d"/><rect x="32" y="4" width="4" height="4" fill="#e8a33d"/><rect x="48" y="4" width="4" height="4" fill="#e8a33d"/><rect x="12" y="8" width="4" height="4" fill="#e8a33d"/><rect x="28" y="8" width="4" height="4" fill="#e8a33d"/><rect x="44" y="8" width="4" height="4" fill="#e8a33d"/><rect x="20" y="16" width="8" height="4" fill="#ffffff"/>` +
+  `<rect x="12" y="20" width="24" height="4" fill="#ffffff"/><rect x="44" y="20" width="12" height="4" fill="#f59e0b"/><rect x="8" y="24" width="32" height="4" fill="#ffffff"/><rect x="40" y="24" width="20" height="4" fill="#f59e0b"/><rect x="4" y="28" width="36" height="4" fill="#ffffff"/><rect x="40" y="28" width="4" height="4" fill="#f59e0b"/>` +
+  `<rect x="44" y="28" width="8" height="4" fill="#e8890c"/><rect x="52" y="28" width="4" height="4" fill="#f59e0b"/><rect x="56" y="28" width="4" height="4" fill="#e8890c"/><rect x="60" y="28" width="4" height="4" fill="#f59e0b"/><rect x="4" y="32" width="32" height="4" fill="#ffffff"/><rect x="36" y="32" width="4" height="4" fill="#f59e0b"/><rect x="40" y="32" width="16" height="4" fill="#e8890c"/>` +
+  `<rect x="56" y="32" width="8" height="4" fill="#f59e0b"/><rect x="8" y="36" width="28" height="4" fill="#ffffff"/><rect x="36" y="36" width="20" height="4" fill="#e8890c"/><rect x="56" y="36" width="4" height="4" fill="#f59e0b"/><rect x="0" y="40" width="64" height="4" fill="#b45309"/><rect x="4" y="44" width="56" height="4" fill="#92400e"/><rect x="8" y="48" width="48" height="4" fill="#92400e"/>` +
+  `<rect x="12" y="52" width="40" height="4" fill="#92400e"/><rect x="16" y="56" width="32" height="4" fill="#92400e"/>` +
   `</svg>`;
 
 export const FAVICON_HREF = `data:image/svg+xml,${encodeURIComponent(ICON_SVG)}`;
 
-// Warm curry theme layered over the dashboard's own CSS variables.
+// Pixel curry theme layered over the dashboard's own CSS variables.
 export const THEME_CSS = `
 :root {
   --primary-color: #c2410c !important;
   --primary-hover: #ea580c !important;
   --primary-active: #9a3412 !important;
   --info-color: #c2410c !important;
-  --radius-md: 12px !important;
+  --radius-md: 0px !important;
 }
 :root:not([data-theme="dark"]) {
-  --bg-primary: #fffaf0 !important;
-  --bg-secondary: #fdf3e0 !important;
-  --bg-tertiary: #f7e8cc !important;
-  --bg-hover: #f3ddba !important;
-  --bg-quinary: #fef6e7 !important;
-  --sidebar-bg: #fbeed3 !important;
+  --bg-primary: #fff6e3 !important;
+  --bg-secondary: #fdeed0 !important;
+  --bg-tertiary: #f7dfae !important;
+  --bg-hover: #f3d193 !important;
+  --bg-quinary: #fffaf0 !important;
+  --sidebar-bg: #fbe3b8 !important;
   --floating-surface: #fffdf7 !important;
   --text-primary: #3f2d16 !important;
   --text-secondary: #6b543a !important;
   --text-tertiary: #8a7355 !important;
-  --border-color: #ecd9ae !important;
-  --border-primary: #dec491 !important;
-  --border-hover: #cdb078 !important;
-  --shadow: 0 1px 3px 0 #92400e14 !important;
-  --shadow-lg: 0 12px 24px -6px #92400e26 !important;
+  --border-color: #d9a94f !important;
+  --border-primary: #b45309 !important;
+  --border-hover: #92400e !important;
+  --shadow: 3px 3px 0 0 #92400e2e !important;
+  --shadow-lg: 5px 5px 0 0 #92400e38 !important;
 }
 :root[data-theme="dark"] {
   --primary-color: #f59e0b !important;
@@ -46,16 +45,35 @@ export const THEME_CSS = `
   --primary-active: #d97706 !important;
   --primary-contrast: #2a1a05 !important;
   --info-color: #f59e0b !important;
+  --radius-md: 0px !important;
 }
-body { -webkit-font-smoothing: antialiased; }
+body {
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(#e8a33d26 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+:root[data-theme="dark"] body { background-image: radial-gradient(#f59e0b1f 1.5px, transparent 1.5px); }
 ::selection { background: #fed7aa; color: #7c2d12; }
-.sidebar-brand-title { font-weight: 700; letter-spacing: .04em; font-size: 15px; }
-img.sidebar-brand-logo { border-radius: 9px; box-shadow: 0 2px 6px #92400e33; }
-button { transition: background-color .18s ease, color .18s ease, transform .12s ease; }
-button:active { transform: scale(.98); }
-input, select, textarea { border-radius: 10px; }
-* { scrollbar-width: thin; scrollbar-color: #e5c07b transparent; }
-*::-webkit-scrollbar { width: 8px; height: 8px; }
-*::-webkit-scrollbar-thumb { background: #e5c07b; border-radius: 8px; }
+* { border-radius: 0 !important; }
+h1, h2, h3, .sidebar-brand-title {
+  font-family: "Courier New", ui-monospace, monospace;
+  letter-spacing: .06em;
+}
+.sidebar-brand-title { font-weight: 700; font-size: 16px; }
+img.sidebar-brand-logo {
+  image-rendering: pixelated;
+  box-shadow: 2px 2px 0 #92400e66;
+  border: 2px solid #92400e;
+}
+button {
+  box-shadow: 3px 3px 0 #92400e40;
+  transition: background-color .15s ease, color .15s ease, transform .08s ease, box-shadow .08s ease;
+}
+button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #92400e40; }
+button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #92400e40; }
+input, select, textarea { border-width: 2px; }
+* { scrollbar-width: thin; scrollbar-color: #d97706 transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: #d97706; border: 2px solid transparent; background-clip: padding-box; }
 *::-webkit-scrollbar-track { background: transparent; }
 `;

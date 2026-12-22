@@ -29,9 +29,19 @@ const SCRIPT = `(() => {
   try {
     const brand = () => {
       if (document.title !== ${JSON.stringify(SITE_NAME)}) document.title = ${JSON.stringify(SITE_NAME)};
-      let icon = document.querySelector('link[rel~="icon"]');
-      if (!icon) { icon = document.createElement("link"); icon.rel = "icon"; document.head.appendChild(icon); }
-      if (icon.href !== ${JSON.stringify(FAVICON_HREF)}) { icon.type = "image/svg+xml"; icon.href = ${JSON.stringify(FAVICON_HREF)}; }
+      document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach((el) => {
+        if (el.dataset.curry !== "1") el.remove();
+      });
+      for (const rel of ["icon", "shortcut icon", "apple-touch-icon"]) {
+        let icon = document.querySelector('link[data-curry="1"][rel="' + rel + '"]');
+        if (!icon) {
+          icon = document.createElement("link");
+          icon.rel = rel;
+          icon.dataset.curry = "1";
+          document.head.appendChild(icon);
+        }
+        if (icon.href !== ${JSON.stringify(FAVICON_HREF)}) { icon.type = "image/svg+xml"; icon.href = ${JSON.stringify(FAVICON_HREF)}; }
+      }
       document.querySelectorAll(".sidebar-brand-title").forEach((el) => { if (el.textContent !== ${JSON.stringify(SITE_NAME)}) el.textContent = ${JSON.stringify(SITE_NAME)}; });
       document.querySelectorAll("img.sidebar-brand-logo").forEach((el) => { if (el.src !== ${JSON.stringify(FAVICON_HREF)}) el.src = ${JSON.stringify(FAVICON_HREF)}; });
     };

@@ -14,6 +14,7 @@ import { CatalogCache, claudeModelList, geminiModel, geminiModelList, openaiMode
 import { dashboardPage, hasManagementHeader } from "./dashboard-autologin.ts";
 import { versionBadgeScript } from "./version-badge.ts";
 import { loginPage, messagePage } from "./pages.ts";
+import { ICON_SVG } from "./branding.ts";
 import { candidates, inDefaultFamily, NATIVE_FORMAT, splitModel, takesNatively, type Candidate, type Format, type LoginEntry, type RoutingTable } from "./providers.ts";
 import { CODEX_UPSTREAM, codexRequest, downstreamResponse, edgeBlocked, edgeBlockError, formatError, presentedKey, providerRequest, routeOf, upstreamRequest, UPSTREAM, type Route } from "./proxy.ts";
 import { CooldownBook, retryHint, route as routed, type CooldownEvent } from "./routing.ts";
@@ -892,6 +893,12 @@ export async function handle(request: Request, config: AppConfig): Promise<Respo
   }
   if (OAUTH_CALLBACK_PATHS.has(url.pathname)) return oauthCallback(request, url, config);
   switch (url.pathname) {
+    case "/favicon.ico":
+    case "/favicon.svg":
+    case "/apple-touch-icon.png":
+      return new Response(ICON_SVG, {
+        headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=86400" },
+      });
     case "/healthz":
       return new Response("ok\n", { headers: { "content-type": "text/plain; charset=utf-8" } });
     case "/login":
