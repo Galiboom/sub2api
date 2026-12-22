@@ -17,35 +17,35 @@ export const FAVICON_HREF = `data:image/svg+xml,${encodeURIComponent(ICON_SVG)}`
 // Warm curry theme layered over the dashboard's own CSS variables.
 export const THEME_CSS = `
 :root {
-  --primary-color: #c2410c;
-  --primary-hover: #ea580c;
-  --primary-active: #9a3412;
-  --info-color: #c2410c;
-  --radius-md: 12px;
+  --primary-color: #c2410c !important;
+  --primary-hover: #ea580c !important;
+  --primary-active: #9a3412 !important;
+  --info-color: #c2410c !important;
+  --radius-md: 12px !important;
 }
 :root:not([data-theme="dark"]) {
-  --bg-primary: #fffaf0;
-  --bg-secondary: #fdf3e0;
-  --bg-tertiary: #f7e8cc;
-  --bg-hover: #f3ddba;
-  --bg-quinary: #fef6e7;
-  --sidebar-bg: #fbeed3;
-  --floating-surface: #fffdf7;
-  --text-primary: #3f2d16;
-  --text-secondary: #6b543a;
-  --text-tertiary: #8a7355;
-  --border-color: #ecd9ae;
-  --border-primary: #dec491;
-  --border-hover: #cdb078;
-  --shadow: 0 1px 3px 0 #92400e14;
-  --shadow-lg: 0 12px 24px -6px #92400e26;
+  --bg-primary: #fffaf0 !important;
+  --bg-secondary: #fdf3e0 !important;
+  --bg-tertiary: #f7e8cc !important;
+  --bg-hover: #f3ddba !important;
+  --bg-quinary: #fef6e7 !important;
+  --sidebar-bg: #fbeed3 !important;
+  --floating-surface: #fffdf7 !important;
+  --text-primary: #3f2d16 !important;
+  --text-secondary: #6b543a !important;
+  --text-tertiary: #8a7355 !important;
+  --border-color: #ecd9ae !important;
+  --border-primary: #dec491 !important;
+  --border-hover: #cdb078 !important;
+  --shadow: 0 1px 3px 0 #92400e14 !important;
+  --shadow-lg: 0 12px 24px -6px #92400e26 !important;
 }
 :root[data-theme="dark"] {
-  --primary-color: #f59e0b;
-  --primary-hover: #fbbf24;
-  --primary-active: #d97706;
-  --primary-contrast: #2a1a05;
-  --info-color: #f59e0b;
+  --primary-color: #f59e0b !important;
+  --primary-hover: #fbbf24 !important;
+  --primary-active: #d97706 !important;
+  --primary-contrast: #2a1a05 !important;
+  --info-color: #f59e0b !important;
 }
 body { -webkit-font-smoothing: antialiased; }
 ::selection { background: #fed7aa; color: #7c2d12; }
